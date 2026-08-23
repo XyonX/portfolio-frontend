@@ -11,7 +11,7 @@ import WorkHome from "../components/new/WorkHome";
 
 export default async function Page() {
   const host = (await headers()).get("host") || "";
-  const isWorkSite = host.startsWith("work.") || process.env.NODE_ENV === "development";
+  const isWorkSite = host.split(":")[0] === "work.joydip.dev" || host.startsWith("work.");
 
   if (isWorkSite) return <WorkHome />;
 
